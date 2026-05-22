@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="tabs">
+      <button class="tab active" data-mode="work">专注</button>
+      <button class="tab" data-mode="short">短休</button>
+      <button class="tab" data-mode="long">长休</button>
+    </div>
+
+    <div class="timer-wrap">
+      <svg class="ring" viewBox="0 0 240 240">
+        <circle class="ring-bg" cx="120" cy="120" r="108" />
+        <circle class="ring-fg" cx="120" cy="120" r="108" />
+      </svg>
+      <div class="timer-text">
+        <div id="time">25:00</div>
+        <div id="phase-label">专注时间</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="reset" class="btn-secondary" title="重置">↻</button>
+      <button id="toggle" class="btn-primary">开始</button>
+      <button id="skip" class="btn-secondary" title="跳过">⏭</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">今日完成</span>
+        <span id="today-count" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">本轮</span>
+        <span id="round-count" class="stat-value">0 / 4</span>
+      </div>
+      <button id="settings-btn" class="settings-btn" title="设置">⚙</button>
+    </div>
+
+    <div id="settings-panel" class="settings hidden">
+      <h3>时长设置（分钟）</h3>
+      <label>专注 <input id="work-min" type="number" min="1" max="180" value="25" /></label>
+      <label>短休 <input id="short-min" type="number" min="1" max="60" value="5" /></label>
+      <label>长休 <input id="long-min" type="number" min="1" max="120" value="15" /></label>
+      <label>长休间隔 <input id="long-every" type="number" min="2" max="10" value="4" /></label>
+      <div class="settings-actions">
+        <button id="settings-save" class="btn-primary">保存</button>
+        <button id="settings-close" class="btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
